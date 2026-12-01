@@ -14,7 +14,7 @@ Desenvolvido para a disciplina **DIM0524 — Desenvolvimento de Sistemas para Di
 
 * **Aluno:** Miguel Xavier de Morais (Matrícula: `20240027427`)
 * **Integração Declarada:** Este projeto está formalmente integrado com a disciplina **DIM0547 — Desenvolvimento de Sistemas Web II**. O backend consumido por este aplicativo móvel é o [SmOrg API](https://github.com/Goguel/smorg-api), construído em Kotlin (Ktor) e Go (gRPC).
-* **Vídeo de Demonstração (Sprint 2 — 5 min):** [Link do Vídeo da Sprint 2](URL_DO_VIDEO_SPRINT_2_AQUI)
+* **Vídeo de Demonstração (Sprint 2 — 5 min):** [Link do Vídeo da Sprint 2](https://youtu.be/DKijM2MKDw8)
 
 ---
 
@@ -29,7 +29,7 @@ A aplicação adota **Kotlin Multiplatform (KMP)** e **Compose Multiplatform**, 
 * **Injeção de Dependências:** Raiz de composição centralizada em [`AppModule.kt`](composeApp/src/commonMain/kotlin/br/ufrn/smorg/AppModule.kt), injetando `EquipmentRepository` por construtor
 * **Comunicação de Rede:** Ktor Client (`OkHttp` no Android, `CIO` no Desktop, `Darwin` no iOS) + `kotlinx.serialization`, com `expectSuccess = true`, `ignoreUnknownKeys = true`, DTOs separados do domínio e tradução para falhas nomeadas (`NoConnection` e `InvalidResponse`)
 * **Persistência Local (Offline-First):** `DataStore Preferences` multiplataforma (`CachedEquipmentRepository`), garantindo abertura sem rede com exibição do último conteúdo salvo e aviso de dados offline
-* **Testes e Qualidade:** 27 testes automatizados em `commonTest` (`kotlin.test`, `Turbine`, `kotlinx-coroutines-test`, `MockEngine` do Ktor e `runComposeUiTest`), além de `ktlint` e `detekt` no GitHub Actions
+* **Testes e Qualidade:** 30 testes automatizados em `commonTest` (`kotlin.test`, `Turbine`, `kotlinx-coroutines-test`, `MockEngine` do Ktor e `runComposeUiTest`), além de `ktlint` e `detekt` no GitHub Actions
 
 ---
 
@@ -77,7 +77,7 @@ O endereço do backend é definido por plataforma via `expect`/`actual` em `br.u
 
 ### 4. Como Rodar os Testes Automatizados e Análise Estática
 
-Todos os **27 testes** (ViewModel com Turbine, Interface Compose, Repositório Remoto com `MockEngine`, Cache Local com DataStore, Módulo de DI e Regras de Domínio) rodam no alvo Desktop sem precisar de emulador:
+Todos os **30 testes** (ViewModel com Turbine, Interface Compose, Repositório Remoto com `MockEngine`, Cache Local com DataStore, Módulo de DI e Regras de Domínio) rodam no alvo Desktop sem precisar de emulador:
 
 ```bash
 ./gradlew :composeApp:desktopTest
@@ -137,4 +137,4 @@ adb shell am start -a android.intent.action.VIEW -d "smorg://equipamento/ID_DO_I
 - [x] Dados do usuário sobrevivem ao fechamento do app (`DataStore`) e abrem sem rede com aviso de cache
 - [x] >= 5 testes de interface (`ScreensUiTest`) e >= 5 testes de ViewModel com Turbine (`CatalogViewModelTest`), verdes no CI
 - [x] `docs/arquitetura.md`, `README.md` atualizado e APK de debug gerado
-- [ ] Vídeo 5 min
+- [x] Vídeo 5 min
